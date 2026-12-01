@@ -10,6 +10,8 @@ import static edu.wpi.first.units.Units.Volt;
 import static edu.wpi.first.units.Units.Volts;
 
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 import edu.wpi.first.math.controller.ArmFeedforward;
 import edu.wpi.first.math.geometry.Pose3d;
@@ -32,6 +34,7 @@ import yams.motorcontrollers.SmartMotorControllerConfig;
 import yams.motorcontrollers.SmartMotorControllerConfig.ControlMode;
 import yams.motorcontrollers.SmartMotorControllerConfig.MotorMode;
 import yams.motorcontrollers.SmartMotorControllerConfig.TelemetryVerbosity;
+import yams.motorcontrollers.local.SparkWrapper;
 import yams.motorcontrollers.remote.TalonFXWrapper;
 import static frc.robot.subsystems.hood.HoodConstants.*;
 
@@ -56,7 +59,7 @@ public class Hood extends SubsystemBase {
     }
 
     private final HoodInputsAutoLogged m_inputs = new HoodInputsAutoLogged();
-    private final TalonFX hoodMotor = new TalonFX(MOTOR_ID);
+    private final SparkMax hoodMotor = new SparkMax(MOTOR_ID,MotorType.kBrushless);
 
     private final SmartMotorControllerConfig hoodMotorConfig = new SmartMotorControllerConfig(this)
             .withClosedLoopController(REAL_KP, REAL_KI, REAL_KD)
@@ -74,7 +77,7 @@ public class Hood extends SubsystemBase {
             .withControlMode(ControlMode.CLOSED_LOOP)
             .withStartingPosition(STARTING_POSITION);
 
-    private final SmartMotorController hoodSMC = new TalonFXWrapper(hoodMotor, DCMotor.getFalcon500(1),
+    private final SmartMotorController hoodSMC = new SparkWrapper(hoodMotor, DCMotor.getNEO(1),
             hoodMotorConfig);
 
     private final ArmConfig hoodConfig = new ArmConfig()
