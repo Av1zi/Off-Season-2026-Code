@@ -6,6 +6,7 @@ import static edu.wpi.first.units.Units.Millimeter;
 import static edu.wpi.first.units.Units.Millimeters;
 import static edu.wpi.first.units.Units.RPM;
 import static edu.wpi.first.units.Units.Seconds;
+import static edu.wpi.first.units.Units.Volt;
 import static edu.wpi.first.units.Units.Volts;
 
 import edu.wpi.first.math.controller.ElevatorFeedforward;
@@ -57,6 +58,8 @@ public class IntakeArm extends SubsystemBase {
             .getSubTable(SUBSYSTEM_TELEMETRY_NAME).getSubTable(MOTOR_TELEMETRY_NAME);
 
     public IntakeArm() {
+        SmartDashboard.setDefaultNumber("intakearmtesting/open1",0);
+        SmartDashboard.setDefaultNumber("intakearmtesting/open2",0);
         tuningTable.getEntry("voltage/enabled").setBoolean(false);
         tuningTable.getEntry("voltage/setpoint").setDouble(0.0);
     }
@@ -89,7 +92,7 @@ public class IntakeArm extends SubsystemBase {
                     MAX_VELOCITY,
                     MAX_ACCELERATION);
 
-    private static TalonFX talonFX = new TalonFX(MOTOR_ID,Constants.CAN_BUS_NAME);
+    private TalonFX talonFX = new TalonFX(MOTOR_ID, Constants.CAN_BUS_NAME);
     private SmartMotorController motor = new TalonFXWrapper(talonFX, DCMotor.getFalcon500(1), smcConfig);
     private ElevatorConfig armCfg = new ElevatorConfig()
             .withHardLimits(MIN_DISTANCE_MM, MAX_DISTANCE_MM)
@@ -196,6 +199,13 @@ public class IntakeArm extends SubsystemBase {
         return setVoltage(CLOSE_VOLTAGE).withTimeout(CLOSE_VOLTAGE_TIME);
     }
 
+    public Command slowOpenWithVoltage(){
+        return Commands.sequence(
+            setVoltage(Volts.of(1.3)).withTimeout(Seconds.of(1)),
+            setVoltage(OPEN_VOLTAGE).withTimeout(Seconds.of(0.5))
+        );
+    }
+
     /**
      * Move the arm up and down.
      * 
@@ -204,6 +214,20 @@ public class IntakeArm extends SubsystemBase {
      */
     public Command set(double dutycycle) {
         return arm.set(dutycycle);
+    }
+
+    public Command setEncoderPostision(double pos) {
+        return Commands.runOnce(()->this.talonFX.setPosition(pos));
+    }
+
+    /**
+     * @return command that waits 0.5seconds and then resets encoder pos to 0
+     */
+    public Command resetIntakeArm() {
+        return Commands.sequence(
+            Commands.waitSeconds(0.5),
+            setEncoderPostision(0)
+        );
     }
 
     @Override
@@ -221,7 +245,7 @@ public class IntakeArm extends SubsystemBase {
     /**
      * @return is the intake currently open or opening?
      */
-    public BooleanSupplier isOpen(){
-        return () ->  Millimeters.of(m_inputs.position).gt(MAX_DISTANCE_MM.minus(ARM_TOLERANCE));
+    public BooleanSupplier isOpen() {
+        return () -> Millimeters.of(m_inputs.position).gt(MAX_DISTANCE_MM.minus(ARM_TOLERANCE));
     }
 }

@@ -27,10 +27,10 @@ public class IntakeRollerConstants {
     public static final double SIM_KA = 0;
     //Physical Constants
     public static final double GEARING = 3;
-    public static final boolean INVERTED = false;
+    public static final boolean INVERTED = true;
     public static final MotorMode MOTOR_MODE= MotorMode.COAST;
     public static final double INTAKE_SPEED = 60;
-    public static final double INTAKE_VOLTAGE = 12;
+    public static final double INTAKE_VOLTAGE = 10;
     //LIMITS
     public static final Current STATOR_CURRENT_LIMIT = Amps.of(120);
     public static final Current SUPPLY_CURRENT_LIMIT = Amps.of(60);

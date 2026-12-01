@@ -30,24 +30,27 @@ public class IntakeArmConstants {
     //Locations
     // open and close postisions
         public static final Distance MIN_DISTANCE_MM = Millimeters.of(0); 
-        public static final Distance MAX_DISTANCE_MM = Millimeters.of(311.37);
+        public static final Distance MAX_DISTANCE_MM = Millimeters.of(280);
         public static final double TRACK_ANGLE_DEGREES = Math.toRadians(-17.728380);
     //open and close with voltage
-        public static final Voltage OPEN_VOLTAGE = Volts.of(1);
-        public static final Voltage CLOSE_VOLTAGE = Volts.of(1);
-        public static final Time OPEN_VOLTAGE_TIME = Seconds.of(1);
-        public static final Time CLOSE_VOLTAGE_TIME = Seconds.of(1);
+        public static final Voltage OPEN_VOLTAGE = Volts.of(5);
+        public static final Voltage CLOSE_VOLTAGE = Volts.of(-5);
+        public static final Voltage RESET_VOLTAGE = Volts.of(-3);
+        public static final Time OPEN_VOLTAGE_TIME = Seconds.of(0.5);
+        public static final Time CLOSE_VOLTAGE_TIME = Seconds.of(0.5);
+        public static final Time SLOW_OPEN1_VOLTAGE_TIME = Seconds.of(0.5);
+        public static final Time SLOW_OPEN2_VOLTAGE_TIME = Seconds.of(0.5);
     //control logic 
     public static final ControlMode CONTROL_MODE = ControlMode.CLOSED_LOOP;
     //TRAPEZOIDAL PROFILE
     public static final AngularVelocity MAX_VELOCITY = RPM.of(5000);
     public static final AngularAcceleration MAX_ACCELERATION = RotationsPerSecondPerSecond.of(2500);
     //Real PID constants 
-    public static final double REAL_KP = 20;
+    public static final double REAL_KP = 5;
     public static final double REAL_KI = 0.0;
-    public static final double REAL_KD = 1;
+    public static final double REAL_KD = 0.0;
     //Real FEEDFORWARD constants
-    public static final double REAL_KS = 0;
+    public static final double REAL_KS = 1.5;
     public static final double REAL_KV = 0;
     //SIM PID constants
     public static final double SIM_KP = 10;
@@ -58,7 +61,7 @@ public class IntakeArmConstants {
     public static final double SIM_KV = 0;
     //Physical Constants
     public static final GearBox GEARING = GearBox.fromReductionStages(5.0 * (22.0 / 16.0) * (47.0 / 18.0));
-    public static final boolean INVERTED = false;
+    public static final boolean INVERTED = true;
     public static final MotorMode MOTOR_MODE= MotorMode.BRAKE;
     public static final double MAXVEL = 10;
     public static final double ACELERATION = 5;
@@ -69,7 +72,7 @@ public class IntakeArmConstants {
     public static final Distance MID_POINT = Millimeters.of(150);
     public static final Distance ARM_LENGTH = Meters.of(0.56);
     //TOLERANCE
-    public static final Distance ARM_TOLERANCE = Millimeters.of(10); //TODO: TUNE
+    public static final Distance ARM_TOLERANCE = Millimeters.of(1); //TODO: TUNE
     //Telematry
     public static final String SUBSYSTEM_TELEMETRY_NAME = "IntakeArm";
     public static final String MOTOR_TELEMETRY_NAME = "IntakeArmMotor";

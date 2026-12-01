@@ -138,7 +138,7 @@ public class IntakeRoller extends SubsystemBase {
    * @param intakeVoltage - desired voltage
    * @return
    */
-  public Command intakeWithVoltage(Voltage intakeVoltage) {
+  public Command runVoltage(Voltage intakeVoltage) {
     return intakeRoller.setVoltage(intakeVoltage);
   }
 
