@@ -15,9 +15,9 @@ import yams.motorcontrollers.SmartMotorControllerConfig.TelemetryVerbosity;
 //TODO: recalibrate based on new feeder when new feeder avaiable
 public class IndexerConstants {
     //phisycal info
-        public static final int MOTOR_ID = 23;
+        public static final int MOTOR_ID = 22;
         public static final double GEARING = 0.888888889;
-        public static final boolean INVERTED = true;
+        public static final boolean INVERTED = false;
         public static final MotorMode NEUTRAL_MODE = MotorMode.BRAKE;
         public static final Distance CIRCUMFRANCE = Millimeter.of(125.6637);
     //control loop

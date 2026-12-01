@@ -59,7 +59,7 @@ public class Feeder extends SubsystemBase {
             .withStatorCurrentLimit(STATOR_LIMIT)
             .withSupplyCurrentLimit(SUPPLY_LIMIT);
 
-    private TalonFX talonFX = new TalonFX(MOTOR_ID, Constants.CAN_BUS_NAME);
+    private TalonFX talonFX = new TalonFX(MOTOR_ID);
     private SmartMotorController motor = new TalonFXWrapper(talonFX, DCMotor.getFalcon500(1), smcConfig);
     private final FlyWheelConfig feederConfig = new FlyWheelConfig()
             .withDiameter(Inches.of(2))
