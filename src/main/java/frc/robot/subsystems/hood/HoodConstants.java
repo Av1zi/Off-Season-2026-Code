@@ -5,6 +5,7 @@ import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.Millimeter;
 import static edu.wpi.first.units.Units.RPM;
 import static edu.wpi.first.units.Units.RotationsPerSecondPerSecond;
+import static edu.wpi.first.units.Units.Second;
 import static edu.wpi.first.units.Units.Seconds;
 import static edu.wpi.first.units.Units.Volts;
 
@@ -26,13 +27,13 @@ public class HoodConstants {
 
     //control loop
         public static final ControlMode CONTROL_MODE = ControlMode.CLOSED_LOOP;
-        public static final Voltage RESET_VOLTAGE = Volts.of(-3);
+        public static final Voltage RESET_VOLTAGE = Volts.of(-1);
         //TRAPEZOIDAL PROFILE
-        public static final AngularVelocity MAX_VELOCITY = RPM.of(5000);
-        public static final AngularAcceleration MAX_ACCELERATION = RotationsPerSecondPerSecond.of(2500);
+        public static final AngularVelocity MAX_VELOCITY = RPM.of(166.7);
+        public static final AngularAcceleration MAX_ACCELERATION = RPM.per(Second).of(150);
 
         // REAL PID
-        public static final double REAL_KP = 0.0; // TODO: tune NOTE: HOOD CURRENTLY DISABLED ENABLE FOR FIELD TEST
+        public static final double REAL_KP = 1000; // TODO: tune NOTE: HOOD CURRENTLY DISABLED ENABLE FOR FIELD TEST
         public static final double REAL_KI = 0.0;
         public static final double REAL_KD = 0.0;
         // REAL FEEDFOWARD
@@ -50,13 +51,13 @@ public class HoodConstants {
         public static final double SIM_KV = 0.0;
     //phisycal info
         public static final MechanismGearing GEARING = new MechanismGearing(67.7778);
-        public static final boolean INVERTED = true;
-        public static final MotorMode NEUTRAL_MODE = MotorMode.COAST;
+        public static final boolean INVERTED = false;
+        public static final MotorMode NEUTRAL_MODE = MotorMode.BRAKE;
         public static final Distance LENGTH_OF_SIM_ARM = Millimeter.of(560);
         public static final Angle STARTING_POSITION = Degrees.of(0);
-        public static final Angle HIGH_LIMIT = Degrees.of(56);
+        public static final Angle HIGH_LIMIT = Degrees.of(34);
         public static final Angle LOW_LIMIT = Degrees.of(0);
-        public static final Angle SIM_HARD_HIGH_LIMIT = Degrees.of(56);
+        public static final Angle SIM_HARD_HIGH_LIMIT = Degrees.of(34);
         public static final Angle SIM_HARD_LOW_LIMIT = Degrees.of(0);
     //limits
         public static Current STATOR_LIMIT = Amps.of(100);

@@ -23,6 +23,7 @@ import edu.wpi.first.units.measure.Current;
 import edu.wpi.first.units.measure.Voltage;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import yams.mechanisms.config.ArmConfig;
 import yams.mechanisms.positional.Arm;
@@ -153,15 +154,23 @@ public class Hood extends SubsystemBase {
      * @return
      */
     public Command resetHood() {
-        return runEnd(() -> hood.setVoltageSetpoint(RESET_VOLTAGE), () -> {
-            hood.setVoltageSetpoint(Volt.of(0));
-            setEncoderPostision(0);
-            isHomed = true;
-        });
+        return Commands.sequence(
+                Commands.waitSeconds(0.5),
+                setEncoderPostision(0));
     }
 
-    public void setEncoderPostision(double pos) {
-        this.hoodMotor.setPosition(pos);
+    public Command setEncoderPostision(double pos) {
+        return Commands.runOnce(() -> this.hoodMotor.setPosition(pos));
+    }
+
+    /**
+     * Sets the voltage.
+     *
+     * @param voltage the voltage.
+     * @return the resulting command instance.
+     */
+    public Command setVoltage(Voltage voltage) {
+        return hood.setVoltage(voltage);
     }
 
     /**
