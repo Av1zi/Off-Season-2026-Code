@@ -73,7 +73,7 @@ public class CommandGroupFactory {
      * @return A command that opens the Intake if it is closed and then starts intaking
      */
     public Command autoIntake(){
-        return Commands.either(intakeRoller.intake(), intakeArm.OpenIntake(), intakeArm.isOpen()).repeatedly();
+        return Commands.either(intakeRoller.intakeWithVoltage(), intakeArm.openWithVoltage(), intakeArm.isOpen()).repeatedly();
     }
 
 
@@ -85,8 +85,8 @@ public class CommandGroupFactory {
 
     public Command indexAndFeed() {
         return Commands.parallel(
-                feeder.feed(),
-                indexer.feed());
+                feeder.feedWithVoltage(),
+                indexer.feedWithVoltage());
     }
         public Command unIndexAndUnFeed() {
         return Commands.parallel(
@@ -125,7 +125,6 @@ public class CommandGroupFactory {
                                         && shooter.isReady().getAsBoolean()),
                                 Commands.waitTime(Constants.MAXIMUM_SHOOT_WAIT_TIME)),
                         indexAndFeed()),
-                interplateHood(),
                 intakeArm.OpenAndCloseIntake(), // push fuels into feeder
                 DriveCommands.joystickDriveAtAngle(
                         drive, () -> driveXSupplier.getAsDouble(), () -> driveYSupplier.getAsDouble(),
@@ -141,6 +140,7 @@ public class CommandGroupFactory {
     public Command shoot() {
         return Commands.parallel(
                 prepareToShoot(true),
+                interplateHood(),
                 interplateShooter());
     }
 

@@ -9,8 +9,10 @@ import frc.robot.generated.TunerConstants;
 import frc.robot.primoLib.PrimoCalc;
 import frc.robot.subsystems.feeder.Feeder;
 import frc.robot.subsystems.hood.Hood;
+import frc.robot.subsystems.hood.HoodConstants;
 import frc.robot.subsystems.indexer.Indexer;
 import frc.robot.subsystems.IntakeArm.IntakeArm;
+import frc.robot.subsystems.IntakeArm.IntakeArmConstants;
 import frc.robot.subsystems.shooter.Shooter;
 import frc.robot.subsystems.vision.Vision;
 import frc.robot.subsystems.vision.VisionConstants;
@@ -18,12 +20,14 @@ import frc.robot.subsystems.vision.VisionIO;
 import frc.robot.subsystems.vision.VisionIOPhotonVision;
 import frc.robot.subsystems.vision.VisionIOPhotonVisionSim;
 
+import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.RPM;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 import static edu.wpi.first.units.Units.Volts;
 import static frc.robot.subsystems.shooter.ShooterConstants.REST_SPEED;
 
 import java.util.function.DoubleSupplier;
+import java.util.function.Supplier;
 
 import org.littletonrobotics.junction.Logger;
 import org.littletonrobotics.junction.networktables.LoggedDashboardChooser;
@@ -40,6 +44,7 @@ import frc.robot.subsystems.drive.ModuleIOSim;
 import frc.robot.subsystems.drive.ModuleIOTalonFX;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
@@ -72,10 +77,11 @@ public class RobotContainer {
     // Replace with CommandPS4Controller or CommandJoystick if needed
     private final CommandXboxController m_driverController = new CommandXboxController(
             OperatorConstants.kDriverControllerPort);
-
+    private final CommandXboxController m_operatorController = new CommandXboxController(
+            OperatorConstants.kOperatorControllerPort);
     // SmartDashboard Calibration
     private final DoubleSupplier shooterRPM = () -> SmartDashboard.getNumber("shooter calibration RPM", 0.0);
-    private final DoubleSupplier hoodAngle = () -> SmartDashboard.getNumber("hood angle rotations", 0.0);
+    private final Supplier<Angle> hoodAngle = () -> Degrees.of(SmartDashboard.getNumber("hood angle degress", 0.0));
     private final LoggedDashboardChooser<Command> autoChooser;
 
     /**
@@ -84,7 +90,7 @@ public class RobotContainer {
     public RobotContainer() {
         // Configure the trigger bindings
         SmartDashboard.putNumber("shooter calibration RPM", 100);
-        SmartDashboard.putNumber("hood angle rotations", 10);
+        SmartDashboard.putNumber("hood angle degress", 0);
         switch (Constants.currentMode) {
             case REAL:
                 // Real robot, instantiate hardware IO implementations
@@ -138,6 +144,7 @@ public class RobotContainer {
         shooter.setDefaultCommand(shooter.run(RPM.of(0)));
         intakeRoller.setDefaultCommand(intakeRoller.set(0));
         indexer.setDefaultCommand(indexer.set(0));
+        intakeArm.setDefaultCommand(intakeArm.setVoltage(Volts.of(0)));
         commandGroupFactory = new CommandGroupFactory(drive, feeder, hood, intakeArm, intakeRoller, shooter,indexer,
                 () -> -m_driverController.getLeftY(), () -> -m_driverController.getLeftX());
         // setup defualtcommands
@@ -186,16 +193,15 @@ public class RobotContainer {
      * joysticks}.
      */
     private void configureBindings() {
-
-        m_driverController.rightTrigger().whileTrue(commandGroupFactory.passOrShoot());
-        m_driverController.rightBumper().whileTrue(commandGroupFactory.closeShoot(RotationsPerSecond.of(57.75)));
-        m_driverController.leftTrigger().whileTrue(commandGroupFactory.pass());
-        m_driverController.povRight().whileTrue(commandGroupFactory.autoIntake());
-        m_driverController.y().whileTrue(commandGroupFactory.safeOuttake());
-        m_driverController.x().whileTrue(intakeArm.CloseIntake());
-        m_driverController.b().onTrue(intakeArm.OpenIntake());
-        m_driverController.a().whileTrue(hood.resetHood());
-        m_driverController.povLeft().whileTrue(commandGroupFactory.indexAndFeed());
+        m_operatorController.b().whileTrue(hood.run(hoodAngle));
+        m_operatorController.a().onFalse(hood.resetHood());
+        m_operatorController.a().whileTrue(hood.setVoltage(HoodConstants.RESET_VOLTAGE));
+        m_operatorController.x().onFalse(intakeArm.resetIntakeArm());
+        m_operatorController.x().whileTrue(intakeArm.setVoltage(IntakeArmConstants.RESET_VOLTAGE));
+        m_driverController.b().onTrue(intakeArm.slowOpenWithVoltage());
+        m_driverController.rightTrigger().whileTrue(commandGroupFactory.closeShoot(RPM.of(1500)));
+        m_driverController.leftTrigger().whileTrue(commandGroupFactory.autoIntake());
+        m_driverController.a().onTrue(intakeArm.closeWithVoltage());
         // normal movment
         drive.setDefaultCommand(
                 DriveCommands.joystickDrive(

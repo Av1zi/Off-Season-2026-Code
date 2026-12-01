@@ -14,15 +14,15 @@ import edu.wpi.first.math.geometry.Transform3d;
 
 public class VisionConstants {
   // AprilTag layout
-  public static AprilTagFieldLayout aprilTagLayout =
-      AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded);
+  public static AprilTagFieldLayout aprilTagLayout = AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltWelded);
 
   // Camera names, must match names configured on coprocessor
-    public static String fowordCameraName = "fowordCamera";
+  public static String fowordCameraName = "fowordCamera";
 
   // Robot to camera transforms
-  public static Rotation3d fowordRotation = new Rotation3d(0,Math.toRadians(15),0); //20
-  public static Transform3d fowordTransform = new Transform3d(-0.0325,0,0.535,fowordRotation); //old: -0.02,0,0.505
+  public static Rotation3d fowordRotation = new Rotation3d(0, Math.toRadians(15), 0); // 20
+  public static Transform3d fowordTransform = new Transform3d(0, 0.002, -0.49075656, fowordRotation); // old:
+                                                                                                      // -0.02,0,0.505
 
   // Basic filtering thresholds
   public static double maxAmbiguity = 0.3;
@@ -35,13 +35,11 @@ public class VisionConstants {
 
   // Standard deviation multipliers for each camera
   // (Adjust to trust some cameras more than others)
-  public static double[] cameraStdDevFactors =
-      new double[] {
-        1.0, // Camera 0
-      };
+  public static double[] cameraStdDevFactors = new double[] {
+      1.0, // Camera 0
+  };
 
   // Multipliers to apply for MegaTag 2 observations
   public static double linearStdDevMegatag2Factor = 0.5; // More stable than full 3D solve
-  public static double angularStdDevMegatag2Factor =
-      Double.POSITIVE_INFINITY; // No rotation data available
+  public static double angularStdDevMegatag2Factor = Double.POSITIVE_INFINITY; // No rotation data available
 }
