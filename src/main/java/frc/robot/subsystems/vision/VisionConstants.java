@@ -22,7 +22,7 @@ public class VisionConstants {
 
   // Robot to camera transforms
   public static Rotation3d fowordRotation = new Rotation3d(0,Math.toRadians(15),0); //20
-  public static Transform3d fowordTransform = new Transform3d(-0.02,0,0.505,fowordRotation); //0.405
+  public static Transform3d fowordTransform = new Transform3d(-0.0325,0,0.535,fowordRotation); //old: -0.02,0,0.505
 
   // Basic filtering thresholds
   public static double maxAmbiguity = 0.3;
