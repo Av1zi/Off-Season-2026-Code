@@ -30,10 +30,12 @@ import java.util.List;
 import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 
+import org.littletonrobotics.junction.Logger;
+
 public class DriveCommands {
   private static final double DEADBAND = 0.1;
-  private static final double ANGLE_KP = 5.0;
-  private static final double ANGLE_KD = 0.4;
+  private static final double ANGLE_KP = 3;
+  private static final double ANGLE_KD = 0;
   private static final double ANGLE_MAX_VELOCITY = 5;
   private static final double ANGLE_MAX_ACCELERATION = 20.0;
   private static final double FF_START_DELAY = 2.0; // Secs
@@ -127,6 +129,7 @@ public class DriveCommands {
           // Calculate angular speed
           double omega = angleController.calculate(
               drive.getRotation().getRadians(), rotationSupplier.get().getRadians());
+              Logger.recordOutput("Odometry/AngleController/Error", angleController.getPositionError());
 
           // Convert to field relative speeds & send command
           ChassisSpeeds speeds = new ChassisSpeeds(
