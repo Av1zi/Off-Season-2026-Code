@@ -14,11 +14,16 @@ import frc.robot.Constants;
 import frc.robot.Constants.InterpolationMaps;
 import frc.robot.subsystems.drive.Drive;
 import frc.robot.util.interpolation.ExterpolationMap;
+
+import static edu.wpi.first.units.Units.Degrees;
+import static edu.wpi.first.units.Units.RPM;
 import static edu.wpi.first.units.Units.Rotations;
 import static edu.wpi.first.units.Units.RotationsPerSecond;
 import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
+
+import org.littletonrobotics.junction.AutoLogOutput;
 
 public class PrimoCalc {
   private static final Drive drive = Drive.getInstance(RobotBase.isReal());
@@ -142,10 +147,10 @@ public class PrimoCalc {
   }
 
   public static Supplier<AngularVelocity> interplateShooter() {
-    return () -> RotationsPerSecond.of(interplateFromHub(InterpolationMaps.SHOOTER_INTERPOLATION_MAP));
+    return () -> RPM.of(interplateFromHub(InterpolationMaps.SHOOTER_INTERPOLATION_MAP));
   }
 
   public static Supplier<Angle> interplateHood() {
-    return () -> Rotations.of(interplateFromHub(InterpolationMaps.HOOD_ANGLE_INTERPOLATION_MAP));
+    return () -> Degrees.of(interplateFromHub(InterpolationMaps.HOOD_ANGLE_INTERPOLATION_MAP));
   }
 }

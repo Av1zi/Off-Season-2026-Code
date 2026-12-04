@@ -33,25 +33,11 @@ public final class Constants {
   public static class InterpolationMaps {
     public static final double InterpolationSpeedMult = 0.97;
     public static final ExterpolationMap SHOOTER_INTERPOLATION_MAP = new ExterpolationMap()
-        .put(0, 0)
-        .put(1.485, 57.75 * InterpolationSpeedMult)
-        .put(1.85, 60.9 * InterpolationSpeedMult)
-        .put(2.095, 68.5 * InterpolationSpeedMult)
-        .put(2.4, 72 * InterpolationSpeedMult)
-        .put(2.6, 74 * InterpolationSpeedMult)
-        .put(3.01, 75.5 * InterpolationSpeedMult)
-        .put(3.48, 76.75 * InterpolationSpeedMult)
-        .put(3.88, 79.5 * InterpolationSpeedMult);
-    public static ExterpolationMap HOOD_ANGLE_INTERPOLATION_MAP = new ExterpolationMap()
-        .put(0, 0)
-        .put(1.485, 0.01)
-        .put(1.85, 0.01)
-        .put(2.095, 0.011)
-        .put(2.4, 0.012)
-        .put(2.6, 0.01261)
-        .put(3.01, 0.0135)
-        .put(3.48, 0.14)
-        .put(3.88, 0.15);
+     .put(1.98455, 3200)
+     .put(2.3082184779788717, 3500)
+     .put(2.642646, 3875)
+     .put(2.998563, 4200);
+    public static ExterpolationMap HOOD_ANGLE_INTERPOLATION_MAP = new ExterpolationMap();
   }
   public static final Time MAXIMUM_SHOOT_WAIT_TIME = Seconds.of(0.8);
   public static final Time SHOOT_TIMEOUT = Seconds.of(3);
