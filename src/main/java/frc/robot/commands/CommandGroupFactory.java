@@ -1,5 +1,7 @@
+
 package frc.robot.commands;
 
+import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.RPM;
 
 import java.util.function.DoubleSupplier;
@@ -93,6 +95,9 @@ public class CommandGroupFactory {
                 feeder.unfeed(),
                 indexer.unfeed());
     }
+    public Command removeBalls(){
+        return Commands.parallel(unIndexAndUnFeed(),intakeRoller.outake());
+    }
 
 
     /**
@@ -105,7 +110,8 @@ public class CommandGroupFactory {
     }
 
     public Command interplateHood() {
-        return hood.run(PrimoCalc.interplateHood());
+        // return hood.run(PrimoCalc.interplateHood());
+        return hood.run(Degrees.of(0)); // static hood because its better
     }
 
     /**
