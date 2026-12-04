@@ -62,7 +62,7 @@ public class IntakeArmConstants {
     //Physical Constants
     public static final GearBox GEARING = GearBox.fromReductionStages(5.0 * (22.0 / 16.0) * (47.0 / 18.0));
     public static final boolean INVERTED = true;
-    public static final MotorMode MOTOR_MODE= MotorMode.BRAKE;
+    public static final MotorMode MOTOR_MODE= MotorMode.COAST; // CHANGES TO BRAKE ON TELEOP AND COAST ON DISABLE
     public static final double MAXVEL = 10;
     public static final double ACELERATION = 5;
     //LIMITS

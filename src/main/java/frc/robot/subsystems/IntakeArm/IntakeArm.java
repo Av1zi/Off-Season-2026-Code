@@ -29,6 +29,7 @@ import yams.mechanisms.config.ElevatorConfig;
 import yams.mechanisms.positional.Elevator;
 import yams.motorcontrollers.SmartMotorController;
 import yams.motorcontrollers.SmartMotorControllerConfig;
+import yams.motorcontrollers.SmartMotorControllerConfig.MotorMode;
 import yams.motorcontrollers.remote.TalonFXWrapper;
 
 import static frc.robot.subsystems.IntakeArm.IntakeArmConstants.*;
@@ -165,9 +166,9 @@ public class IntakeArm extends SubsystemBase {
      */
     public Command OpenAndCloseIntake() {
 
-        return Commands.repeatingSequence(arm.run(MIN_DISTANCE_MM).withTimeout(0.2),
+        return Commands.repeatingSequence(arm.setVoltage(Volts.of(-5)).withTimeout(0.2),
                 Commands.waitTime(Seconds.of(0.2)),
-                arm.run(MID_POINT).withTimeout(Seconds.of(0.2)), Commands.waitTime(Seconds.of(0.2)));
+                arm.setVoltage(Volts.of(5)).withTimeout(Seconds.of(0.2)), Commands.waitTime(Seconds.of(0.2)));
 
     }
 
