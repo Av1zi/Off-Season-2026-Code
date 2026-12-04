@@ -15,7 +15,9 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import frc.robot.primoLib.Elastic;
+import frc.robot.primoLib.PrimoCalc;
 import frc.robot.util.LocalADStarAK;
+import yams.motorcontrollers.SmartMotorControllerConfig.MotorMode;
 import org.littletonrobotics.junction.LogFileUtil;
 import org.littletonrobotics.junction.LoggedRobot;
 import org.littletonrobotics.junction.Logger;
@@ -122,6 +124,7 @@ public class Robot extends LoggedRobot {
   /** This function is called once each time the robot enters Disabled mode. */
   @Override
   public void disabledInit() {
+    m_robotContainer.changeIntakeState(MotorMode.COAST);
   }
 
   @Override
@@ -134,6 +137,7 @@ public class Robot extends LoggedRobot {
    */
   @Override
   public void autonomousInit() {
+    m_robotContainer.changeIntakeState(MotorMode.BRAKE);
     autonomousCommand = m_robotContainer.getAutonomousCommand();
     m_robotContainer.resetHood();
 
@@ -163,6 +167,7 @@ public class Robot extends LoggedRobot {
   /** This function is called periodically during operator control. */
   @Override
   public void teleopPeriodic() {
+    m_robotContainer.changeIntakeState(MotorMode.BRAKE);
   }
 
   @Override

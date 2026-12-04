@@ -230,6 +230,9 @@ public class IntakeArm extends SubsystemBase {
         );
     }
 
+    public void changeState(MotorMode newMode){
+        motor.setIdleMode(newMode);
+    }
     @Override
     public void periodic() {
         updateInputs();
