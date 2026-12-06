@@ -33,8 +33,8 @@ public class IntakeArmConstants {
         public static final Distance MAX_DISTANCE_MM = Millimeters.of(280);
         public static final double TRACK_ANGLE_DEGREES = Math.toRadians(-17.728380);
     //open and close with voltage
-        public static final Voltage OPEN_VOLTAGE = Volts.of(5);
-        public static final Voltage CLOSE_VOLTAGE = Volts.of(-5);
+        public static final Voltage OPEN_VOLTAGE = Volts.of(-5);
+        public static final Voltage CLOSE_VOLTAGE = Volts.of(5);
         public static final Voltage RESET_VOLTAGE = Volts.of(-3);
         public static final Time OPEN_VOLTAGE_TIME = Seconds.of(0.5);
         public static final Time CLOSE_VOLTAGE_TIME = Seconds.of(0.5);
@@ -61,7 +61,7 @@ public class IntakeArmConstants {
     public static final double SIM_KV = 0;
     //Physical Constants
     public static final GearBox GEARING = GearBox.fromReductionStages(5.0 * (22.0 / 16.0) * (47.0 / 18.0));
-    public static final boolean INVERTED = true;
+    public static final boolean INVERTED = false;
     public static final MotorMode MOTOR_MODE= MotorMode.COAST; // CHANGES TO BRAKE ON TELEOP AND COAST ON DISABLE
     public static final double MAXVEL = 10;
     public static final double ACELERATION = 5;

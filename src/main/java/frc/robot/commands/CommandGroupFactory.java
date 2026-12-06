@@ -3,6 +3,7 @@ package frc.robot.commands;
 
 import static edu.wpi.first.units.Units.Degrees;
 import static edu.wpi.first.units.Units.RPM;
+import static edu.wpi.first.units.Units.Volts;
 
 import java.util.function.DoubleSupplier;
 
@@ -75,7 +76,7 @@ public class CommandGroupFactory {
      * @return A command that opens the Intake if it is closed and then starts intaking
      */
     public Command autoIntake(){
-        return Commands.either(intakeRoller.intakeWithVoltage(), intakeArm.openWithVoltage(), intakeArm.isOpen()).repeatedly();
+        return Commands.either(intakeRoller.intakeWithVoltage(), Commands.parallel(intakeArm.openWithVoltage().withTimeout(0.9),intakeRoller.intakeWithVoltage()), intakeArm.isOpen()).repeatedly();
     }
 
 
@@ -111,7 +112,8 @@ public class CommandGroupFactory {
 
     public Command interplateHood() {
         // return hood.run(PrimoCalc.interplateHood());
-        return hood.run(Degrees.of(0)); // static hood because its better
+        // return hood.run(Degrees.of(0)); // static hood because its better
+        return hood.setVoltage(Volts.of(-3)); // im going insane
     }
 
     /**
@@ -131,7 +133,8 @@ public class CommandGroupFactory {
                                         && shooter.isReady().getAsBoolean()),
                                 Commands.waitTime(Constants.MAXIMUM_SHOOT_WAIT_TIME)),
                         indexAndFeed()),
-                intakeArm.OpenAndCloseIntake(), // push fuels into feeder
+                intakeArm.OpenAndCloseIntake(),
+                intakeRoller.intakeWithVoltage(), // push fuels into feeder
                 DriveCommands.joystickDriveAtAngle(
                         drive, () -> driveXSupplier.getAsDouble(), () -> driveYSupplier.getAsDouble(),
                         () -> new Rotation2d(PrimoCalc.getRadsToHub())).onlyIf(() -> facehub)); // look towards hub only
@@ -158,7 +161,7 @@ public class CommandGroupFactory {
      */
     public Command closeShoot(AngularVelocity shootingVelocity) {
         return Commands.parallel(
-                prepareToShoot(false),
+                indexAndFeed(),
                 shooter.run(shootingVelocity));
     }
 

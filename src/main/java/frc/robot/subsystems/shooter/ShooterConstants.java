@@ -25,14 +25,14 @@ public class ShooterConstants {
         public static final AngularVelocity SHOOT_SPEED = RPM.of(20);
         public static final AngularVelocity PASS_SPEED = RPM.of(20);
         public static final AngularVelocity REST_SPEED = RPM.of(240);
-        public static final AngularVelocity MINMIUM_SHOOTING_SPEED = RPM.of(200);
+        public static final AngularVelocity MINMIUM_SHOOTING_SPEED = RPM.of(3000);
         // REAL PID
-        public static final double REAL_KP = 0.8;
+        public static final double REAL_KP = 0.5;
         public static final double REAL_KI = 0;
         public static final double REAL_KD = 0;
         // REAL FEEDFOWARD
         public static final double REAL_KS = 0.33;
-        public static final double REAL_KV = 0.12;
+        public static final double REAL_KV = 0.1;
         public static final double REAL_KA = 0;
 
         // SIM PID

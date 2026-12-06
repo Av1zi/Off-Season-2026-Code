@@ -64,7 +64,6 @@ public class Hood extends SubsystemBase {
     private final SmartMotorControllerConfig hoodMotorConfig = new SmartMotorControllerConfig(this)
             .withClosedLoopController(REAL_KP, REAL_KI, REAL_KD)
             .withSimClosedLoopController(SIM_KP, SIM_KI, SIM_KD)
-            .withTrapezoidalProfile(MAX_VELOCITY, MAX_ACCELERATION)
             .withGearing(GEARING)
             .withIdleMode(MotorMode.COAST)
             .withTelemetry(MOTOR_TELEMETRY_NAME, TelemetryVerbosity.HIGH)
@@ -75,14 +74,14 @@ public class Hood extends SubsystemBase {
             .withFeedforward(new ArmFeedforward(REAL_KS, REAL_KG, REAL_KV))
             .withSimFeedforward(new ArmFeedforward(REAL_KS, REAL_KG, REAL_KV))
             .withControlMode(ControlMode.CLOSED_LOOP)
+            .withSoftLimits(LOW_LIMIT, HIGH_LIMIT)
             .withStartingPosition(STARTING_POSITION);
 
     private final SmartMotorController hoodSMC = new SparkWrapper(hoodMotor, DCMotor.getNEO(1),
             hoodMotorConfig);
 
     private final ArmConfig hoodConfig = new ArmConfig()
-            .withTelemetry(SUBSYSTEM_TELEMETRY_NAME, TelemetryVerbosity.HIGH) // The Hood can be modeled as an arm since
-                                                                              // it has a
+            .withTelemetry(SUBSYSTEM_TELEMETRY_NAME, TelemetryVerbosity.HIGH) // The Hood can be modeled as an arm since                                                // it has a
             .withLength(LENGTH_OF_SIM_ARM)
             .withHardLimits(SIM_HARD_LOW_LIMIT, SIM_HARD_HIGH_LIMIT); // gravitational force acted upon based on the
                                                                       // angle its in
@@ -163,7 +162,7 @@ public class Hood extends SubsystemBase {
     }
 
     public Command setEncoderPostision(double pos) {
-        return Commands.runOnce(() -> this.hoodMotor.setPosition(pos));
+        return Commands.runOnce(() -> this.hoodMotor.getEncoder().setPosition(pos));
     }
 
     /**

@@ -59,8 +59,7 @@ public class IntakeArm extends SubsystemBase {
             .getSubTable(SUBSYSTEM_TELEMETRY_NAME).getSubTable(MOTOR_TELEMETRY_NAME);
 
     public IntakeArm() {
-        SmartDashboard.setDefaultNumber("intakearmtesting/open1",0);
-        SmartDashboard.setDefaultNumber("intakearmtesting/open2",0);
+        SmartDashboard.setDefaultNumber("test", 0);
         tuningTable.getEntry("voltage/enabled").setBoolean(false);
         tuningTable.getEntry("voltage/setpoint").setDouble(0.0);
     }
@@ -88,10 +87,7 @@ public class IntakeArm extends SubsystemBase {
             .withIdleMode(MOTOR_MODE)
             .withStatorCurrentLimit(STATOR_CURRENT_LIMIT)
             .withSupplyCurrentLimit(SUPPLY_CURRENT_LIMIT)
-            .withStartingPosition(MIN_DISTANCE_MM)
-            .withTrapezoidalProfile(
-                    MAX_VELOCITY,
-                    MAX_ACCELERATION);
+            .withStartingPosition(MIN_DISTANCE_MM);
 
     private TalonFX talonFX = new TalonFX(MOTOR_ID, Constants.CAN_BUS_NAME);
     private SmartMotorController motor = new TalonFXWrapper(talonFX, DCMotor.getFalcon500(1), smcConfig);
@@ -119,7 +115,7 @@ public class IntakeArm extends SubsystemBase {
             arm.setVoltageSetpoint(Volts.of(tuningTable.getEntry("voltage/setpoint").getDouble(0)));
         }
 
-        double totalExtensionMeters = (m_inputs.position / 1000.0);
+        double totalExtensionMeters = (m_inputs.position / -1000.0) + SmartDashboard.getNumber("test",0);
         double deltaX = totalExtensionMeters * Math.cos(TRACK_ANGLE_DEGREES);
         double deltaZ = totalExtensionMeters * Math.sin(TRACK_ANGLE_DEGREES);
         m_inputs.componentPose = new Pose3d(
@@ -146,7 +142,7 @@ public class IntakeArm extends SubsystemBase {
      */
     public Command OpenIntake() {
 
-        return SetIntakeToPositon(MAX_DISTANCE_MM).andThen(() -> System.out.println("OPENING INTAKE"));
+        return SetIntakeToPositon(MIN_DISTANCE_MM);
     }
 
     /**
@@ -156,7 +152,7 @@ public class IntakeArm extends SubsystemBase {
      */
     public Command CloseIntake() {
 
-        return SetIntakeToPositon(MIN_DISTANCE_MM);
+        return SetIntakeToPositon(MAX_DISTANCE_MM);
     }
 
     /**
@@ -166,9 +162,9 @@ public class IntakeArm extends SubsystemBase {
      */
     public Command OpenAndCloseIntake() {
 
-        return Commands.repeatingSequence(arm.setVoltage(Volts.of(-5)).withTimeout(0.2),
+        return Commands.repeatingSequence(arm.setVoltage(Volts.of(-5)).withTimeout(0.5),
                 Commands.waitTime(Seconds.of(0.2)),
-                arm.setVoltage(Volts.of(5)).withTimeout(Seconds.of(0.2)), Commands.waitTime(Seconds.of(0.2)));
+                arm.setVoltage(Volts.of(3)).withTimeout(Seconds.of(0.5)), Commands.waitTime(Seconds.of(0.2)));
 
     }
 
@@ -250,6 +246,6 @@ public class IntakeArm extends SubsystemBase {
      * @return is the intake currently open or opening?
      */
     public BooleanSupplier isOpen() {
-        return () -> Millimeters.of(m_inputs.position).gt(MAX_DISTANCE_MM.minus(ARM_TOLERANCE));
+        return () -> Millimeters.of(m_inputs.position).lt(ARM_TOLERANCE);
     }
 }

@@ -3,6 +3,7 @@ package frc.robot.subsystems.shooter;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
+import frc.robot.primoLib.PrimoCalc;
 import edu.wpi.first.math.Pair;
 import edu.wpi.first.math.controller.SimpleMotorFeedforward;
 import edu.wpi.first.math.system.plant.DCMotor;
@@ -27,6 +28,7 @@ import static edu.wpi.first.units.Units.Volts;
 import static frc.robot.subsystems.shooter.ShooterConstants.*;
 
 import java.util.function.BooleanSupplier;
+import java.util.function.DoubleSupplier;
 import java.util.function.Supplier;
 
 import org.littletonrobotics.junction.AutoLog;
@@ -170,6 +172,10 @@ public class Shooter extends SubsystemBase {
         return shooter.set(dutyCycle);
     }
 
+    public Command set(Supplier<Double> dutyCycle) {
+        return shooter.set(dutyCycle);
+    }
+
     /**
      * Set the shooter motors to the given voltage.
      *
@@ -206,7 +212,7 @@ public class Shooter extends SubsystemBase {
     }
 
     public BooleanSupplier isReady() {
-        return () -> getVelocity().in(RPM) >= MINMIUM_SHOOTING_SPEED.in(RPM);
+        return () -> getVelocity().in(RPM) >= PrimoCalc.interplateShooter().get().in(RPM)-300;
     }
 
     @Override
