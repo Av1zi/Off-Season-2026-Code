@@ -45,7 +45,7 @@ public class ShooterConstants {
         public static final double SIM_KA = 0;
     //limits
         public static Current STATOR_LIMIT = Amps.of(200);
-        public static Current SUPPLY_LIMIT = Amps.of(200);
+        public static Current SUPPLY_LIMIT = Amps.of(80);
 
     //general
         public static final String SUBSYSTEM_TELEMETRY_NAME = "Shooter";

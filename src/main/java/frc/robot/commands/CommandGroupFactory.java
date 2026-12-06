@@ -133,7 +133,7 @@ public class CommandGroupFactory {
                                         && shooter.isReady().getAsBoolean()),
                                 Commands.waitTime(Constants.MAXIMUM_SHOOT_WAIT_TIME)),
                         indexAndFeed()),
-                intakeArm.OpenAndCloseIntake(),
+                intakeArm.CloseIntake(),
                 intakeRoller.intakeWithVoltage(), // push fuels into feeder
                 DriveCommands.joystickDriveAtAngle(
                         drive, () -> driveXSupplier.getAsDouble(), () -> driveYSupplier.getAsDouble(),

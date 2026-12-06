@@ -283,5 +283,7 @@ public class RobotContainer {
 
         public void periodic() {
                 Logger.recordOutput("Distance From Hub", PrimoCalc.getDistance(drive.getPose(), PrimoCalc.getHubPos()));
+                Logger.recordOutput("Interpolation result", PrimoCalc.interplateShooter().get().in(RPM));
+                
         }
 }

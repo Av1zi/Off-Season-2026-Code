@@ -30,10 +30,10 @@ public class IntakeRollerConstants {
     public static final boolean INVERTED = true;
     public static final MotorMode MOTOR_MODE= MotorMode.COAST;
     public static final double INTAKE_SPEED = 60;
-    public static final double INTAKE_VOLTAGE = 7;
+    public static final double INTAKE_VOLTAGE = 9;
     //LIMITS
     public static final Current STATOR_CURRENT_LIMIT = Amps.of(120);
-    public static final Current SUPPLY_CURRENT_LIMIT = Amps.of(60);
+    public static final Current SUPPLY_CURRENT_LIMIT = Amps.of(100);
     //Telematry
     public static final String SUBSYSTEM_TELEMETRY_NAME = "IntakeRoller";
     public static final String MOTOR_TELEMETRY_NAME = "IntakeRollerMotor";
