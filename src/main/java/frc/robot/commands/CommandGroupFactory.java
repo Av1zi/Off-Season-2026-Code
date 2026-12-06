@@ -93,8 +93,9 @@ public class CommandGroupFactory {
     }
         public Command unIndexAndUnFeed() {
         return Commands.parallel(
-                feeder.unfeed(),
-                indexer.unfeed());
+                feeder.unfeedWithVoltage(),
+                indexer.unfeedWithVoltage(),
+        intakeRoller.outakeWithVoltage());
     }
     public Command removeBalls(){
         return Commands.parallel(unIndexAndUnFeed(),intakeRoller.outake());
