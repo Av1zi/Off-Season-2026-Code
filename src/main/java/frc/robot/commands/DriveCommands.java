@@ -34,7 +34,7 @@ import org.littletonrobotics.junction.Logger;
 
 public class DriveCommands {
   private static final double DEADBAND = 0.1;
-  private static final double MAX_TRANSLATION_ACCEL = 5.0; // m/s^2, tune on carpet
+  private static final double MAX_TRANSLATION_ACCEL = 7.0; // m/s^2, tune on carpet
   private static final double MAX_ANGULAR_ACCEL = 12.0; // rad/s^2
 
   private static final class DriveLimiter {

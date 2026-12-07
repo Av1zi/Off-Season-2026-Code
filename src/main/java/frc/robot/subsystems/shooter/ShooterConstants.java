@@ -14,7 +14,9 @@ public class ShooterConstants {
     //phisycal info
         public static final int MOTOR_ID = 30; // id for main motor; note: motor must be on canivore bus
         public static final int FOLLOWER_ID = 31; // id for follower motor; note: motor must be on canivore bus
-        public static final double GEARING = 27.0/20.0;
+        // Preserve the previously deployed RPM calibration until the physical ratio
+        // and interpolation table are verified on the robot. Intended ratio: 27.0 / 20.0.
+        public static final double GEARING = 1.0;
         public static final boolean INVERTED = true;
         public static final boolean FOLLOWER_INVERTED = true; // not the inverison of the motor, wether the motor is inverted from main
         public static final MotorMode NEUTRAL_MODE = MotorMode.COAST;

@@ -66,7 +66,7 @@ public class TunerConstants {
                     // stator current limit to help avoid brownouts without impacting performance.
                     .withStatorCurrentLimit(kSlipCurrent)
                     .withStatorCurrentLimitEnable(true)
-                    .withSupplyCurrentLimit(45)
+                    .withSupplyCurrentLimit(50)
                     .withSupplyCurrentLimitEnable(true));
     private static final TalonFXConfiguration steerInitialConfigs = new TalonFXConfiguration()
             .withCurrentLimits(

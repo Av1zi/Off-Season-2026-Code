@@ -77,7 +77,7 @@ public class IntakeRoller extends SubsystemBase {
     m_inputs.setpoint = intakeRoller.getMechanismSetpointVelocity().orElse(RPM.of(0)).in(RPM);
     m_inputs.volts = intakeRoller.getMotor().getVoltage();
     m_inputs.statorCurrent = intakeRoller.getMotor().getStatorCurrent();
-    m_inputs.supplyCurrent = intakeRoller.getMotor().getSupplyCurrent().get();
+    m_inputs.supplyCurrent = intakeRoller.getMotor().getSupplyCurrent().orElse(Amps.of(0));
     m_inputs.temperature = intakeRoller.getMotor().getTemperature().in(Celsius);
             m_inputs.isTuning = SmartDashboard
                 .getBoolean("Mechanisms/Commands/" + SUBSYSTEM_TELEMETRY_NAME + "/Live Tuning/running", false);

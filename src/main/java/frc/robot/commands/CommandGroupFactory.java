@@ -114,8 +114,9 @@ public class CommandGroupFactory {
     public Command interplateHood() {
         // return hood.run(PrimoCalc.interplateHood());
         // return hood.run(Degrees.of(0)); // static hood because its better
-        // Hold the calibrated low-angle setpoint instead of driving into the stop.
-        return hood.run(Degrees.of(0));
+        // The position loop was disabled in the original code. Use a bounded seating
+        // pulse, then zero output for the remainder of the shooting command.
+        return Commands.sequence(hood.setVoltage(Volts.of(-3)).withTimeout(0.3), hood.set(0));
     }
 
     /**
@@ -213,7 +214,7 @@ public class CommandGroupFactory {
                 hood.set(0),
                 intakeArm.set(0),
                 intakeRoller.set(0),
-                shooter.run(RPM.of(0)));
+                shooter.stop());
     }
 
     /**
