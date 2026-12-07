@@ -70,7 +70,13 @@
         {
           "type": "named",
           "data": {
-            "name": "shoot"
+            "name": "shoot with timeout"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "return Lbump fast"
           }
         }
       ]

@@ -68,7 +68,7 @@ import frc.robot.commands.DriveCommands;
  */
 public class RobotContainer {
         // The robot's subsystems and commands are defined here...
-        public DoubleSupplier speedMultiplier = ()->SmartDashboard.getNumber("speedMultiplier", 1);
+        public DoubleSupplier speedMultiplier = () -> SmartDashboard.getNumber("speedMultiplier", 0.75);
 
         private final Feeder feeder = new Feeder();
         private final Indexer indexer = new Indexer();
@@ -97,7 +97,7 @@ public class RobotContainer {
                 // Configure the trigger bindings
                 SmartDashboard.putNumber("shooter calibration RPM", 2000);
                 SmartDashboard.putNumber("hood angle degress", 0);
-                SmartDashboard.putNumber("speedMultiplier", 1);
+                SmartDashboard.putNumber("speedMultiplier", 0.75);
                 switch (Constants.currentMode) {
                         case REAL:
                                 // Real robot, instantiate hardware IO implementations
@@ -205,23 +205,24 @@ public class RobotContainer {
          */
         private void configureBindings() {
                 m_operatorController.rightTrigger().whileTrue(commandGroupFactory.closeShoot(REST_SPEED));
-
-                m_driverController.leftTrigger().whileTrue(Commands.parallel(commandGroupFactory.autoIntake(),setSpeedMultiplier(0.7).finallyDo(()->SmartDashboard.putNumber("speedMultiplier", 1))));
-                m_driverController.povRight().whileTrue(setSpeedMultiplier(0.5).finallyDo(()->SmartDashboard.putNumber("speedMultiplier", 1)));
+                m_driverController.leftStick().whileTrue(setSpeedMultiplier(1));
+                m_driverController.leftTrigger().whileTrue(commandGroupFactory.autoIntake());
+                m_driverController.povRight().whileTrue(setSpeedMultiplier(0.7));
                 m_driverController.rightTrigger().whileTrue(commandGroupFactory.passOrShoot());
-                m_driverController.rightBumper().whileTrue(commandGroupFactory.closeShoot(RPM.of(3000)));
+                m_driverController.rightBumper().whileTrue(commandGroupFactory.closeShoot(RPM.of(3400)));
                 m_driverController.leftBumper().whileTrue(commandGroupFactory.removeBalls());
                 m_driverController.start()
-                                .onTrue(Commands.parallel(hood.setVoltage(HoodConstants.RESET_VOLTAGE), hood.setEncoderPostision(1)).withTimeout(0.3));
+                                .onTrue(Commands.parallel(hood.setVoltage(HoodConstants.RESET_VOLTAGE),
+                                                hood.setEncoderPostision(1)).withTimeout(0.3));
                 m_driverController.start().onFalse(hood.resetHood());
                 m_driverController.y().whileTrue(intakeArm.setVoltage(IntakeArmConstants.RESET_VOLTAGE));
                 m_driverController.y().onFalse(intakeArm.resetIntakeArm());
                 m_driverController.a().whileTrue(intakeArm.slowOpenWithVoltage());
                 m_driverController.b().onTrue(intakeArm.closeWithVoltage());
                 m_driverController.x().onTrue(intakeArm.openWithVoltage());
-                
+
                 // normal movment
-                drive.setDefaultCommand(
+                drive.setDefaultCommand(   
                                 DriveCommands.joystickDrive(
                                                 drive,
                                                 () -> -m_driverController.getLeftY() * speedMultiplier.getAsDouble(),
@@ -231,16 +232,7 @@ public class RobotContainer {
                                                 .withName("Drive"));
                 m_driverController
                                 .povLeft()
-                                .whileTrue(
-                                                DriveCommands.joystickDriveAtAngle(
-                                                                drive,
-                                                                () -> -m_driverController.getLeftY() * speedMultiplier.getAsDouble(),
-                                                                () -> -m_driverController.getLeftX() * speedMultiplier.getAsDouble(),
-                                                                () -> new Rotation2d(
-                                                                                Math.toRadians(PrimoCalc.bumpAngle(drive
-                                                                                                .getRotation()
-                                                                                                .getDegrees()))))
-                                                                .withName("Drive At Angle"));
+                                .whileTrue(Commands.run(() -> drive.stopWithX()).withName("Lock Swerve"));
                 // gyro reset
                 m_driverController
                                 .back()
@@ -274,7 +266,8 @@ public class RobotContainer {
         }
 
         public Command setSpeedMultiplier(double newSpeedMultiplier) {
-                return Commands.run(() -> SmartDashboard.putNumber("speedMultiplier", newSpeedMultiplier));
+                return Commands.run(() -> SmartDashboard.putNumber("speedMultiplier", newSpeedMultiplier))
+                                .finallyDo(() -> SmartDashboard.putNumber("speedMultiplier", 0.75));
         }
 
         public void changeIntakeState(MotorMode newMode) {
@@ -284,6 +277,6 @@ public class RobotContainer {
         public void periodic() {
                 Logger.recordOutput("Distance From Hub", PrimoCalc.getDistance(drive.getPose(), PrimoCalc.getHubPos()));
                 Logger.recordOutput("Interpolation result", PrimoCalc.interplateShooter().get().in(RPM));
-                
+
         }
 }

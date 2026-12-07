@@ -98,7 +98,7 @@ public class CommandGroupFactory {
         intakeRoller.outakeWithVoltage());
     }
     public Command removeBalls(){
-        return Commands.parallel(unIndexAndUnFeed(),intakeRoller.outake());
+        return Commands.parallel(unIndexAndUnFeed());
     }
 
 
@@ -163,6 +163,7 @@ public class CommandGroupFactory {
     public Command closeShoot(AngularVelocity shootingVelocity) {
         return Commands.parallel(
                 indexAndFeed(),
+                intakeArm.OpenAndCloseIntake(),
                 shooter.run(shootingVelocity));
     }
 
@@ -192,7 +193,7 @@ public class CommandGroupFactory {
                                         && shooter.isReady().getAsBoolean()),
                                 Commands.waitTime(Constants.MAXIMUM_SHOOT_WAIT_TIME)),
                         indexAndFeed()),
-                interplateHood(),
+                hood.run(Degrees.of(30)),
                 intakeArm.OpenAndCloseIntake(),
                 DriveCommands.joystickDriveAtAngle(
                         drive, () -> driveXSupplier.getAsDouble(), () -> driveYSupplier.getAsDouble(),

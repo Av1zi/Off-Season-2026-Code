@@ -10,17 +10,18 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 public class Elastic {
   static Field2d m_field = new Field2d();
+  
   // public static RobotState rState = RobotState.getInstance();
 
-  public static void displayAll() {
+  public static void displayAll(double time) {
     displayRobotPose();
-    displayTimer();
+    displayTimer(time);
     displayHubStatus();
-    displayShiftTimer();
+    displayShiftTimer(time);
   }
 
-  public static void displayTimer() {
-    SmartDashboard.putNumber("timer", Timer.getMatchTime());
+  public static void displayTimer(double time) {
+    SmartDashboard.putNumber("timer", time);
   }
 
   public static void displayField() {
@@ -36,13 +37,12 @@ public class Elastic {
    * Calculates and displays the remaining time in the current 2026 REBUILT alliance shift,
    * or the time remaining in the match during End Game.
    */
-  public static void displayShiftTimer() {
-    double matchTime = Timer.getMatchTime();
+  public static void displayShiftTimer(double matchTime) {
     double timeUntilNextShift = 0.0;
 
     if (DriverStation.isAutonomous()) {
       // During Auto, show time until Teleop initialization
-      timeUntilNextShift = matchTime; 
+      timeUntilNextShift = matchTime-140; 
     } 
     else if (DriverStation.isTeleop()) {
       if (matchTime > 130) {
@@ -63,9 +63,8 @@ public class Elastic {
       } else {
         // End Game (30s -> 0s) - Countdown until the match ends
         timeUntilNextShift = matchTime; 
-      }
+      }}
       SmartDashboard.putNumber("Time Until Next Shift", timeUntilNextShift);
-    } 
   }
 
   /**

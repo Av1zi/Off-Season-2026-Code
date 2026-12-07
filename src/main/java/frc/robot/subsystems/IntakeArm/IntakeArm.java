@@ -59,7 +59,6 @@ public class IntakeArm extends SubsystemBase {
             .getSubTable(SUBSYSTEM_TELEMETRY_NAME).getSubTable(MOTOR_TELEMETRY_NAME);
 
     public IntakeArm() {
-        SmartDashboard.setDefaultNumber("test", 0);
         tuningTable.getEntry("voltage/enabled").setBoolean(false);
         tuningTable.getEntry("voltage/setpoint").setDouble(0.0);
     }
@@ -115,7 +114,7 @@ public class IntakeArm extends SubsystemBase {
             arm.setVoltageSetpoint(Volts.of(tuningTable.getEntry("voltage/setpoint").getDouble(0)));
         }
 
-        double totalExtensionMeters = (m_inputs.position / -1000.0) + SmartDashboard.getNumber("test",0);
+        double totalExtensionMeters = (m_inputs.position / -1000.0);
         double deltaX = totalExtensionMeters * Math.cos(TRACK_ANGLE_DEGREES);
         double deltaZ = totalExtensionMeters * Math.sin(TRACK_ANGLE_DEGREES);
         m_inputs.componentPose = new Pose3d(

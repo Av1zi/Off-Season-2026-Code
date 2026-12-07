@@ -35,6 +35,7 @@ import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 public class Robot extends LoggedRobot {
   private Command autonomousCommand;
   private final RobotContainer m_robotContainer;
+  private static double timerTime = 0;
 
   /**
    * This function is run when the robot is first started up and should be used
@@ -117,7 +118,10 @@ public class Robot extends LoggedRobot {
     // block in order for anything in the Command-based framework to work.
     CommandScheduler.getInstance().run();
     SmartDashboard.putData("CommandScheduler", CommandScheduler.getInstance());
-    Elastic.displayAll();
+    Elastic.displayAll(timerTime);
+    if(DriverStation.isEnabled()){
+      timerTime-=0.02;
+    }
     m_robotContainer.periodic();
   }
 
@@ -137,6 +141,7 @@ public class Robot extends LoggedRobot {
    */
   @Override
   public void autonomousInit() {
+    timerTime = 160;
     m_robotContainer.changeIntakeState(MotorMode.BRAKE);
     autonomousCommand = m_robotContainer.getAutonomousCommand();
     m_robotContainer.resetHood();
@@ -150,6 +155,7 @@ public class Robot extends LoggedRobot {
   /** This function is called periodically during autonomous. */
   @Override
   public void autonomousPeriodic() {
+
   }
 
   @Override
